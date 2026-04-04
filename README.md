@@ -29,8 +29,9 @@ A mobile UI focused on user experience and complex form management.
 ---
 
 ### 📊 GitHub Stats
-![Sathya's GitHub stats](https://github-readme-stats.vercel.app/api?username=Undertale-12357&show_icons=true&theme=radical)
-![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=Undertale-12357&layout=compact&theme=radical)
+![Sathya's Stats](https://github-readme-stats.vercel.app/api?username=Undertale-12357&show_icons=true&theme=transparent)
+
+![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=Undertale-12357&layout=compact&theme=transparent)
 
 ---
 
