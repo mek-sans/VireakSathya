@@ -29,7 +29,7 @@ A mobile UI focused on user experience and complex form management.
 ---
 
 ### 📊 GitHub Stats
-![Your GitHub stats](https://github-readme-stats.vercel.app/api?username=Undertale-12357&show_icons=true&theme=radical)
+![Sathya's GitHub stats](https://github-readme-stats.vercel.app/api?username=Undertale-12357&show_icons=true&theme=radical)
 ![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=Undertale-12357&layout=compact&theme=radical)
 
 ---
@@ -37,4 +37,4 @@ A mobile UI focused on user experience and complex form management.
 ### 📫 Let's Connect!
 * **Email:** eng.vireaksathya@gmail.com
 * **Phone:** +855 16925352
-* **LinkedIn:** [https://www.linkedin.com/in/vireak-sathya-eng]
+* **LinkedIn:** (https://www.linkedin.com/in/vireak-sathya-eng)
