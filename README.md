@@ -29,9 +29,15 @@ A mobile UI focused on user experience and complex form management.
 ---
 
 ### 📊 GitHub Stats
-![Sathya's Stats](https://github-readme-stats.vercel.app/api?username=Undertale-12357&show_icons=true&theme=transparent)
+![Sathya's Streak](https://github-readme-streak-stats.herokuapp.com/?user=Undertale-12357&theme=tokyonight)
 
-![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=Undertale-12357&layout=compact&theme=transparent)
+### 🛠️ Languages & Technologies
+![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
+![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)
+![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=%2361DAFB)
+![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white)
+![Dart](https://img.shields.io/badge/dart-%230175C2.svg?style=for-the-badge&logo=dart&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white)
 
 ---
 
