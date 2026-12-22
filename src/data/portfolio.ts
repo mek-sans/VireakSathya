@@ -1,10 +1,27 @@
+export type BufferId =
+  | 'about'
+  | 'experience'
+  | 'projects'
+  | 'skills'
+  | 'interests'
+  | 'contact';
+
+export interface BufferMeta {
+  id: BufferId;
+  index: number;
+  filename: string;
+  label: string;
+}
+
 export type ProjectCategory = 'All' | 'Full Stack & Backend' | 'AI / ML' | 'Mobile';
 
 export interface ProjectItem {
+  id: string;
   title: string;
   role: string;
   period: string;
   category: Exclude<ProjectCategory, 'All'>;
+  featured?: boolean;
   summary: string;
   highlights: string[];
   stack: string[];
@@ -20,18 +37,31 @@ export interface ExperienceItem {
   stack: string[];
 }
 
+export interface InterestItem {
+  topic: string;
+  tag: string;
+  note: string;
+}
+
+export const BUFFERS: BufferMeta[] = [
+  { id: 'about', index: 1, filename: 'about.md', label: 'About' },
+  { id: 'experience', index: 2, filename: 'experience.md', label: 'Experience' },
+  { id: 'projects', index: 3, filename: 'projects.md', label: 'Projects' },
+  { id: 'skills', index: 4, filename: 'skills.md', label: 'Skills' },
+  { id: 'interests', index: 5, filename: 'interests.md', label: 'Interests' },
+  { id: 'contact', index: 6, filename: 'contact.md', label: 'Contact' },
+];
+
 export const PROFILE = {
   name: 'Eng Vireak Sathya',
   handle: 'dev-san',
   title: 'Full Stack Developer · Backend & AI Engineering Intern',
   location: 'Phnom Penh / Ta Khmau, Cambodia',
   availability: 'Open to Internships (Remote, Abroad & Cambodia)',
-  bio: 'Year 4 Computer Science (Software Engineering) student at CADT with Full Stack internship experience at Codingate and applied AI/Quantum ML research. Focused on building clean, scalable backend systems, real-time web applications, and practical ML solutions.',
+  bio: 'Year 4 Computer Science (Software Engineering) student at CADT with Full Stack internship experience at Codingate and applied AI/Quantum ML research. Focused on building clean, maintainable backend systems, real-time web applications, and practical ML solutions.',
   email: 'eng.vireaksathya@gmail.com',
-  phone: '+855 16925352',
   githubUrl: 'https://github.com/mek-sans',
-  linkedinUrl: 'https://www.linkedin.com/in/vireak-sathya-eng',
-  cvUrl: '/Eng_Vireak_Sathya_CV.pdf',
+  avatarUrl: '/profile.jpg',
 };
 
 export const EXPERIENCES: ExperienceItem[] = [
@@ -50,6 +80,7 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: 'khmer-vqc',
     title: 'Khmer Voice Command Recognition',
     role: 'Quantum Machine Learning Developer (Academic)',
     period: 'Oct 2026 – Dec 2026',
@@ -63,6 +94,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Python', 'Qiskit', 'Qiskit Aer', 'VQC', 'PCA / LDA'],
   },
   {
+    id: 'derleng',
     title: 'Derleng Web Application Platform',
     role: 'Backend Developer (Capstone)',
     period: 'Jan 2026 – Mar 2026',
@@ -78,6 +110,7 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: 'https://github.com/Undertale-12357/DerLeng-Web-application-platform',
   },
   {
+    id: 'blablabus',
     title: 'BlaBlaBus — Ride Sharing Interface',
     role: 'Mobile UI Developer',
     period: '2025',
@@ -91,6 +124,7 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: 'https://github.com/Undertale-12357/BlaBlaCar',
   },
   {
+    id: 'vuln-sim',
     title: 'OS Vulnerability Simulation',
     role: 'Algorithm Developer',
     period: 'Oct 2025 – Nov 2025',
@@ -115,7 +149,7 @@ export const SKILL_GROUPS = [
   },
   {
     label: 'Frontend & Mobile',
-    items: ['React', 'Tailwind CSS', 'Flutter'],
+    items: ['React.js', 'Tailwind CSS', 'Flutter'],
   },
   {
     label: 'Databases',
@@ -128,5 +162,23 @@ export const SKILL_GROUPS = [
   {
     label: 'Tools & Cloud',
     items: ['Git & GitHub', 'Postman', 'AWS Academy', 'API Documentation'],
+  },
+];
+
+export const INTERESTS: InterestItem[] = [
+  {
+    topic: 'Linux, Neovim & Developer Tooling',
+    tag: 'workflow',
+    note: 'Customizing terminal-first environments, keyboard-driven workflows, and lightweight dev tooling.',
+  },
+  {
+    topic: 'Backend Architecture & Real-Time Systems',
+    tag: 'systems',
+    note: 'Designing clean data models, event-driven APIs, and reliable real-time messaging.',
+  },
+  {
+    topic: 'Applied AI & Quantum Machine Learning',
+    tag: 'research',
+    note: 'Exploring hybrid quantum-classical models, noise mitigation, and practical AI engineering.',
   },
 ];

@@ -1,4 +1,4 @@
-# Eng Vireak Sathya — Portfolio
+# Eng Vireak Sathya (`dev-san`)
 
 Year 4 Software Engineering student at CADT specializing in **Full Stack, Backend, and AI/ML Development**.
 
@@ -15,12 +15,12 @@ npm install
 npm run dev
 ```
 
-## Build & Deploy (Cloudflare Pages)
+## Build
 
-- **Build command:** `npm run build`
-- **Build output directory:** `dist`
+```bash
+npm run build
+```
 
 ## Connect
 - **Email:** eng.vireaksathya@gmail.com
-- **LinkedIn:** https://www.linkedin.com/in/vireak-sathya-eng
 - **GitHub:** https://github.com/mek-sans
