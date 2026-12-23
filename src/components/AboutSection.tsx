@@ -6,8 +6,8 @@ export function AboutSection() {
     <section id="about-me" aria-labelledby="about-me-heading" className="pb-20">
       <SectionHeader id="about-me" title="about-me" />
 
-      <div className="grid items-center gap-10 md:grid-cols-[1.2fr_0.8fr]">
-        <div className="space-y-5 text-base leading-relaxed text-[#ABB2BF]">
+      <div className="grid items-center gap-12 md:grid-cols-[1.2fr_0.8fr]">
+        <div className="space-y-6 text-base leading-relaxed text-[#ABB2BF]">
           <p>Hello, I&apos;m {PROFILE.name} ({PROFILE.handle})!</p>
           <p>{PROFILE.bio}</p>
           <p>
@@ -16,19 +16,20 @@ export function AboutSection() {
             <span className="text-white">Cambodia Academy of Digital Technology (CADT)</span>.
           </p>
 
-          <div className="pt-2">
+          <div className="pt-1">
             <a
               href="#interests"
               className="inline-block border border-[#C778DD] px-4 py-2 text-base font-medium text-white transition hover:bg-[#C778DD]/15"
             >
-              Interests &amp; notes -&gt;
+              Read more -&gt;
             </a>
           </div>
         </div>
 
-        <div className="relative border border-[#ABB2BF] p-5">
-          <DotGrid rows={4} cols={5} className="mb-4 opacity-70" />
-          <div className="space-y-2 text-sm">
+        <div className="relative flex min-h-[280px] flex-col justify-between border-b border-[#C778DD] px-4 py-6">
+          <DotGrid rows={5} cols={5} className="self-start" />
+
+          <div className="my-auto space-y-2 py-4 text-sm">
             <div>
               <span className="text-[#C778DD]">location:</span>{' '}
               <span className="text-white">{PROFILE.location}</span>
@@ -42,8 +43,10 @@ export function AboutSection() {
               <span className="text-white">Khmer (Native), English (Intermediate)</span>
             </div>
           </div>
-          <div className="mt-4 flex justify-end">
-            <InterlockingSquares className="h-16 w-16 opacity-80" />
+
+          <div className="flex items-end justify-between">
+            <InterlockingSquares className="h-20 w-20 opacity-80" />
+            <DotGrid rows={4} cols={5} />
           </div>
         </div>
       </div>
