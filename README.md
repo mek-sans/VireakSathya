@@ -1,4 +1,4 @@
-# Eng Vireak Sathya (`dev-san`)
+# Eng Vireak Sathya (`mek-sans`)
 
 Year 4 Software Engineering student at CADT specializing in **Full Stack, Backend, and AI/ML Development**.
 
