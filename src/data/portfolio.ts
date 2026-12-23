@@ -55,7 +55,7 @@ export const BUFFERS: BufferMeta[] = [
 
 export const PROFILE = {
   name: 'Eng Vireak Sathya',
-  handle: 'dev-san',
+  handle: 'mek-sans',
   title: 'Full Stack Developer · Backend & AI Engineering Intern',
   location: 'Phnom Penh / Ta Khmau, Cambodia',
   availability: 'Open to Internships (Remote, Abroad & Cambodia)',
