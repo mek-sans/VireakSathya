@@ -13,7 +13,7 @@ export interface BufferMeta {
   label: string;
 }
 
-export type ProjectCategory = 'All' | 'Full Stack & Backend' | 'AI / ML' | 'Mobile';
+export type ProjectCategory = 'All' | 'Full Stack & Backend' | 'AI / ML';
 
 export interface ProjectItem {
   id: string;
@@ -26,6 +26,7 @@ export interface ProjectItem {
   highlights: string[];
   stack: string[];
   githubUrl?: string;
+  liveUrl?: string;
 }
 
 export interface ExperienceItem {
@@ -82,59 +83,61 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'khmer-vqc',
     title: 'Khmer Voice Command Recognition',
-    role: 'Quantum Machine Learning Developer (Academic)',
+    role: 'Quantum ML Developer',
     period: 'Oct 2026 – Dec 2026',
     category: 'AI / ML',
+    featured: true,
     summary:
-      '4-class Variational Quantum Classifier (VQC) classifying Khmer voice commands (yes, no, go, stop) with noise-resilient quantum circuits.',
+      '4-class Variational Quantum Classifier (VQC) for Khmer voice commands (72.00% test accuracy, 0.7035 macro F1-score).',
     highlights: [
       'Benchmarked LDA-3 and PCA-3/4/6/8 quantum feature circuits, achieving 72.00% test accuracy and 0.7035 macro F1-score.',
       'Simulated NISQ gate/readout noise with Qiskit Aer and applied readout error mitigation, maintaining 70.00% accuracy under noise.',
     ],
-    stack: ['Python', 'Qiskit', 'Qiskit Aer', 'VQC', 'PCA / LDA'],
+    stack: ['Python', 'Qiskit', 'Qiskit Aer', 'VQC'],
+    githubUrl: 'https://github.com/sokundeny/Khmer-Voice-Command-Recognition',
+    liveUrl: 'https://krs.muymethy.tech/',
   },
   {
     id: 'derleng',
     title: 'Derleng Web Application Platform',
-    role: 'Backend Developer (Capstone)',
+    role: 'Backend Developer',
     period: 'Jan 2026 – Mar 2026',
     category: 'Full Stack & Backend',
+    featured: true,
     summary:
-      'E-commerce and order management platform with real-time admin alerts and automated PDF invoice delivery.',
+      'E-commerce and order management platform with Socket.io real-time admin alerts and automated PDF invoice delivery.',
     highlights: [
       'Designed NoSQL data models for products and user orders in MongoDB with pagination, sorting, and clean RESTful endpoints.',
       'Built a real-time notification engine with Socket.io for instant admin alerts on new orders.',
       'Implemented a Node.js utility to generate PDF invoices and dispatch them automatically via email.',
     ],
-    stack: ['Node.js', 'Express.js', 'MongoDB', 'Socket.io', 'React'],
+    stack: ['Node.js', 'Express.js', 'MongoDB', 'Socket.io'],
     githubUrl: 'https://github.com/Undertale-12357/DerLeng-Web-application-platform',
   },
   {
-    id: 'blablabus',
-    title: 'BlaBlaBus — Ride Sharing Interface',
-    role: 'Mobile UI Developer',
-    period: '2025',
-    category: 'Mobile',
+    id: 'telegram-fraud-bot',
+    title: 'Telegram Bot Fraud Detection',
+    role: 'Developer',
+    period: '2026',
+    category: 'AI / ML',
+    featured: true,
     summary:
-      'Cross-platform ride-sharing mobile interface focused on responsive UX and structured multi-step form workflows.',
-    highlights: [
-      'Built ride preference selection flows and clean, reusable widget architecture in Flutter.',
-    ],
-    stack: ['Flutter', 'Dart'],
-    githubUrl: 'https://github.com/Undertale-12357/BlaBlaCar',
+      'Telegram bot for automated fraud detection and suspicious message screening.',
+    highlights: [],
+    stack: ['Python', 'Telegram Bot', 'Fraud Detection'],
+    githubUrl: 'https://github.com/mek-sans/telegram-bot-fraud-detection',
   },
   {
-    id: 'vuln-sim',
-    title: 'OS Vulnerability Simulation',
-    role: 'Algorithm Developer',
-    period: 'Oct 2025 – Nov 2025',
+    id: 'ir-codefinder',
+    title: 'IR CodeFinder Search Engine',
+    role: 'Developer',
+    period: '2026',
     category: 'Full Stack & Backend',
     summary:
-      'System-level simulation modeling operating system software vulnerabilities and defensive countermeasures.',
-    highlights: [
-      'Analyzed common system-level attack scenarios and implemented defensive mitigations using secure coding practices.',
-    ],
-    stack: ['Systems Security', 'Algorithms', 'Defensive Coding'],
+      'Information retrieval search engine for indexing and querying code repositories.',
+    highlights: [],
+    stack: ['Information Retrieval', 'Search Engine', 'Indexing'],
+    githubUrl: 'https://github.com/Kengpu/IR_CodeFinder_SearchEngine',
   },
 ];
 

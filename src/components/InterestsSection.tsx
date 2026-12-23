@@ -1,23 +1,33 @@
 import { INTERESTS } from '../data/portfolio';
-import { EditorSection } from './VimChrome';
+import { SectionHeader } from './Decorations';
 
 export function InterestsSection() {
   return (
-    <EditorSection id="interests" lineStart={68} heading="Interests & Notes">
-      <div className="space-y-4">
+    <section id="interests" aria-labelledby="interests-heading" className="pb-20">
+      <SectionHeader
+        id="interests"
+        title="interests"
+        rightSlot={
+          <span className="text-xs text-[#ABB2BF]">// extensible notes &amp; topics</span>
+        }
+      />
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {INTERESTS.map((item) => (
           <article
             key={item.topic}
-            className="border-l-2 border-[#292e42] pl-4 transition hover:border-[#e0af68]"
+            className="flex flex-col border border-[#ABB2BF] bg-[#282C33]"
           >
-            <div className="flex flex-wrap items-baseline gap-2.5">
-              <span className="font-mono text-xs text-[#e0af68]">:{item.tag}</span>
-              <h3 className="font-mono text-sm font-semibold text-[#c0caf5]">{item.topic}</h3>
+            <div className="border-b border-[#ABB2BF] px-3 py-2 text-xs text-[#C778DD]">
+              :{item.tag}
             </div>
-            <p className="mt-1 text-sm leading-relaxed text-[#9aa5ce]">{item.note}</p>
+            <div className="flex-1 p-4">
+              <h3 className="text-base font-semibold text-white">{item.topic}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#ABB2BF]">{item.note}</p>
+            </div>
           </article>
         ))}
       </div>
-    </EditorSection>
+    </section>
   );
 }

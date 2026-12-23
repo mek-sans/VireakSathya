@@ -1,8 +1,18 @@
 @import "tailwindcss";
 
+@theme {
+  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
 @layer base {
+  body {
+    font-family: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background-color: #282C33;
+    color: #ABB2BF;
+  }
+
   :focus-visible {
-    outline: 2px solid #7aa2f7;
+    outline: 2px solid #C778DD;
     outline-offset: 2px;
   }
 }

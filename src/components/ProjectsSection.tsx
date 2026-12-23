@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import { PROJECTS, type ProjectCategory } from '../data/portfolio';
-import { EditorSection } from './VimChrome';
+import { SectionHeader } from './Decorations';
 
-const CATEGORIES: ProjectCategory[] = ['All', 'Full Stack & Backend', 'AI / ML', 'Mobile'];
+const CATEGORIES: ProjectCategory[] = ['All', 'Full Stack & Backend', 'AI / ML'];
 
 export function ProjectsSection() {
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>('All');
@@ -14,87 +13,91 @@ export function ProjectsSection() {
       : PROJECTS.filter((project) => project.category === selectedCategory);
 
   return (
-    <EditorSection
-      id="projects"
-      lineStart={24}
-      heading="Projects"
-      rightSlot={
-        <div
-          className="flex flex-wrap gap-1 font-mono text-xs"
-          role="group"
-          aria-label="Filter projects by category"
-        >
-          {CATEGORIES.map((category) => {
-            const active = selectedCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setSelectedCategory(category)}
-                className={`px-2 py-0.5 transition ${
-                  active
-                    ? 'bg-[#7aa2f7] font-semibold text-[#15161e]'
-                    : 'text-[#565f89] hover:text-[#c0caf5]'
-                }`}
-              >
-                [{category}]
-              </button>
-            );
-          })}
-        </div>
-      }
-    >
-      <div className="space-y-6">
+    <section id="projects" aria-labelledby="projects-heading" className="pb-20">
+      <SectionHeader
+        id="projects"
+        title="projects"
+        rightSlot={
+          <div
+            className="flex flex-wrap gap-2 text-sm"
+            role="group"
+            aria-label="Filter projects by category"
+          >
+            {CATEGORIES.map((category) => {
+              const active = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`border px-2.5 py-1 transition ${
+                    active
+                      ? 'border-[#C778DD] text-white'
+                      : 'border-[#ABB2BF]/40 text-[#ABB2BF] hover:border-[#ABB2BF] hover:text-white'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+        }
+      />
+
+      <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
         {filteredProjects.map((project) => (
           <article
             key={project.id}
-            className="border-l-2 border-[#292e42] pl-4 transition hover:border-[#7aa2f7]"
+            className="flex flex-col border border-[#ABB2BF] bg-[#282C33]"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <div>
-                <h3 className="font-mono text-base font-semibold text-[#c0caf5]">
-                  {project.title}
-                </h3>
-                <p className="font-mono text-xs text-[#7dcfff]">
-                  {project.role} · {project.period}
-                </p>
-              </div>
-              {project.githubUrl && (
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`View ${project.title} on GitHub`}
-                  className="inline-flex items-center gap-1 font-mono text-xs text-[#7aa2f7] underline decoration-[#292e42] underline-offset-4 hover:decoration-[#7aa2f7]"
-                >
-                  <span>source</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              )}
+            <div className="flex items-center justify-between border-b border-[#ABB2BF] bg-[#1e2228] px-4 py-2.5 text-xs text-[#ABB2BF]">
+              <span className="text-[#C778DD]">{project.category}</span>
+              <span>{project.period}</span>
             </div>
 
-            <p className="mt-2 text-sm leading-relaxed text-[#a9b1d6]">{project.summary}</p>
+            <div className="border-b border-[#ABB2BF] px-3 py-2 text-sm text-[#ABB2BF]">
+              {project.stack.join(' ')}
+            </div>
 
-            <ul className="mt-2 space-y-1 font-mono text-xs leading-relaxed text-[#9aa5ce]">
-              {project.highlights.map((highlight) => (
-                <li key={highlight} className="flex gap-2">
-                  <span className="select-none text-[#9ece6a]" aria-hidden="true">
-                    +
-                  </span>
-                  <span>{highlight}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="flex flex-1 flex-col gap-3 p-4">
+              <h3 className="text-xl font-medium text-white sm:text-2xl">{project.title}</h3>
+              <p className="text-sm leading-relaxed text-[#ABB2BF]">{project.summary}</p>
 
-            <div className="mt-2.5 flex flex-wrap gap-2 font-mono text-[11px] text-[#bb9af7]">
-              {project.stack.map((tech) => (
-                <span key={tech}>#{tech.toLowerCase().replace(/\s+/g, '-')}</span>
-              ))}
+              {(project.liveUrl || project.githubUrl) && (
+                <div className="mt-1 flex flex-wrap gap-3 pt-1">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Open live demo for ${project.title}`}
+                      className="inline-block border border-[#C778DD] px-4 py-1.5 text-sm font-medium text-white transition hover:bg-[#C778DD]/15"
+                    >
+                      Live &lt;~&gt;
+                    </a>
+                  )}
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`View ${project.title} on GitHub`}
+                      className={`inline-block border px-4 py-1.5 text-sm font-medium transition ${
+                        project.liveUrl
+                          ? 'border-[#ABB2BF] text-[#ABB2BF] hover:border-white hover:text-white'
+                          : 'border-[#C778DD] text-white hover:bg-[#C778DD]/15'
+                      }`}
+                    >
+                      Source &lt;~&gt;
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </article>
         ))}
       </div>
-    </EditorSection>
+    </section>
   );
 }
