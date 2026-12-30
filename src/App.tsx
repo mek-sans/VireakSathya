@@ -7,6 +7,7 @@ import { HeroSection } from './components/HeroSection';
 import { InterestsSection } from './components/InterestsSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { QuoteSection } from './components/QuoteSection';
+import { ScrollFade } from './components/ScrollFade';
 import { SkillsSection } from './components/SkillsSection';
 
 export default function App() {
@@ -15,17 +16,35 @@ export default function App() {
       <SocialRail />
 
       <main className="mx-auto max-w-[1024px] px-4 sm:px-6">
-        <HeroSection />
-        <QuoteSection />
-        <ProjectsSection />
-        <ExperienceSection />
-        <SkillsSection />
-        <AboutSection />
-        <InterestsSection />
-        <ContactSection />
+        <ScrollFade>
+          <HeroSection />
+        </ScrollFade>
+        <ScrollFade delay={60}>
+          <QuoteSection />
+        </ScrollFade>
+        <ScrollFade>
+          <ProjectsSection />
+        </ScrollFade>
+        <ScrollFade>
+          <ExperienceSection />
+        </ScrollFade>
+        <ScrollFade>
+          <SkillsSection />
+        </ScrollFade>
+        <ScrollFade>
+          <AboutSection />
+        </ScrollFade>
+        <ScrollFade>
+          <InterestsSection />
+        </ScrollFade>
+        <ScrollFade>
+          <ContactSection />
+        </ScrollFade>
       </main>
 
-      <Footer />
+      <ScrollFade>
+        <Footer />
+      </ScrollFade>
     </div>
   );
 }
